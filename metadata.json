@@ -1,0 +1,6 @@
+{
+  "name": "具身智能实训基地课程与十区丛书展示平台",
+  "description": "面向领导参观、市场展示与教研交付的具身智能机器人实训基地十区域电子丛书、完整与基础班课程大纲及交互式课件实验手册工作台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

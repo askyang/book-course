@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Digitwin A3.Color Corporate Palette (Light & Airy Application) */
+    --brand-blue: #0030FF;
+    --brand-blue-hover: #0026CC;
+    --brand-blue-soft: #EEF2FF;
+    --brand-orange: #FF5A00;
+    --brand-orange-soft: #FFF4ED;
+    --brand-purple: #6832FF;
+    --brand-navy: #251B63;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #1E243B;
+    background-color: #F7F8FC;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Digitwin A3.Color Gradient Hairline & Soft Aura */
+.brand-gradient-bar {
+  background: linear-gradient(90deg, #0030FF 0%, #6832FF 55%, #FF5A00 100%);
+}
+
+.brand-hero-wash {
+  background-image:
+    radial-gradient(620px 340px at 88% 12%, rgba(104, 50, 255, 0.06), transparent 70%),
+    radial-gradient(520px 300px at 96% 42%, rgba(255, 90, 0, 0.055), transparent 68%),
+    radial-gradient(520px 300px at 14% 8%, rgba(0, 48, 255, 0.045), transparent 70%);
+}
+
+/* Realistic B5 Saddle-Stitch (骑马钉/走马钉) Open-Spread & Paper Tactile Effects */
+.b5-spread-desk {
+  background-image:
+    radial-gradient(800px 420px at 50% 0%, rgba(0, 48, 255, 0.035), transparent 72%),
+    linear-gradient(180deg, #F1F4FA 0%, #E9EEF7 100%);
+}
+
+.b5-spread-shell {
+  box-shadow:
+    0 24px 50px -18px rgba(37, 27, 99, 0.18),
+    0 6px 18px -6px rgba(37, 27, 99, 0.1),
+    0 0 0 1px rgba(148, 163, 184, 0.28);
+}
+
+.b5-left-page-gutter {
+  background: linear-gradient(
+    270deg,
+    rgba(37, 27, 99, 0.055) 0%,
+    rgba(37, 27, 99, 0.018) 42%,
+    transparent 100%
+  );
+}
+
+.b5-right-page-gutter {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 27, 99, 0.05) 0%,
+    rgba(37, 27, 99, 0.016) 42%,
+    transparent 100%
+  );
+}
+
+.b5-paper-edge-left {
+  background: repeating-linear-gradient(
+    90deg,
+    #E2E8F0 0px,
+    #FFFFFF 1.5px,
+    #F1F5F9 3px
+  );
+}
+
+.b5-paper-edge-right {
+  background: repeating-linear-gradient(
+    90deg,
+    #F1F5F9 0px,
+    #FFFFFF 1.5px,
+    #E2E8F0 3px
+  );
+}
+
+.saddle-staple-wire {
+  background: linear-gradient(
+    180deg,
+    #64748B 0%,
+    #E2E8F0 32%,
+    #94A3B8 55%,
+    #CBD5E1 78%,
+    #475569 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.35),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Custom subtle scrollbars for sidebars and book spreads */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Dedicated press-ready B5 (185mm × 260mm) print layout for 20-page saddle-stitch PDF export */
+@media print {
+  @page {
+    size: 185mm 260mm;
+    margin: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  html,
+  body {
+    width: 185mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #1E243B !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-b5-sheet {
+    width: 185mm;
+    height: 260mm;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-b5-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-b5-inner {
+    width: 185mm;
+    height: 260mm;
+    box-sizing: border-box;
+    padding: 10mm 10.5mm 10mm 10.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF !important;
+  }
+
+  .print-b5-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 3.5mm 0 3mm 0;
+    font-size: 8.5pt;
+    line-height: 1.46;
+  }
+
+  .print-b5-sheet .overflow-x-auto,
+  .print-b5-sheet .overflow-y-auto,
+  .print-b5-sheet .overflow-auto {
+    overflow: visible !important;
+  }
+
+  .print-b5-sheet pre {
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    font-size: 7.5pt !important;
+    line-height: 1.38 !important;
+  }
+
+  .print-b5-sheet table {
+    width: 100% !important;
+    table-layout: auto !important;
+    font-size: 7.6pt !important;
+    line-height: 1.36 !important;
+  }
+
+  .print-b5-sheet th,
+  .print-b5-sheet td {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    padding-top: 1.15mm !important;
+    padding-bottom: 1.15mm !important;
+  }
+
+  .print-b5-content .space-y-4 > :not([hidden]) ~ :not([hidden]),
+  .print-b5-content .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 2.3mm !important;
+  }
+
+  .print-b5-content .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.9mm !important;
+  }
+
+  .print-b5-content .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.5mm !important;
+  }
+
+  .print-b5-content .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.25mm !important;
+  }
+
+  .print-b5-content h2 {
+    font-size: 14.5pt !important;
+    line-height: 1.28 !important;
+  }
+
+  .print-b5-content h3 {
+    font-size: 12.2pt !important;
+    line-height: 1.28 !important;
+  }
+
+  .print-b5-content h4 {
+    font-size: 9.8pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .print-b5-content p,
+  .print-b5-content li {
+    font-size: 8.4pt !important;
+    line-height: 1.46 !important;
+  }
+
+  .print-b5-content figure {
+    margin-top: 1.5mm !important;
+    margin-bottom: 1.2mm !important;
+    padding: 1.8mm 2.5mm !important;
+    break-inside: avoid;
+  }
+
+  .print-b5-content figure svg {
+    max-height: 45mm !important;
+    width: 100% !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Exact B5 185:260 (680×956 px, textbook ~10pt print scale) offscreen capture stage matching 整书纵览 1:1 */
+.b5-capture-sheet {
+  width: 680px;
+  height: 956px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #1E243B;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.b5-capture-sheet .font-editorial {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Microsoft YaHei", Georgia, serif !important;
+}
+
+.b5-capture-sheet .font-code {
+  font-family: "SF Mono", "Consolas", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace !important;
+}
+
+.b5-capture-sheet *,
+.b5-capture-sheet *::before,
+.b5-capture-sheet *::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.b5-capture-sheet *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.b5-capture-inner {
+  width: 680px;
+  height: 956px;
+  box-sizing: border-box;
+  padding: 36px 38px 36px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+
+.b5-capture-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px 0 12px 0;
+}
+
+.b5-capture-flow {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Permanently prevent any inner container scrollbar or text clipping during PDF capture */
+.b5-capture-sheet .overflow-x-auto,
+.b5-capture-sheet .overflow-y-auto,
+.b5-capture-sheet .overflow-auto {
+  overflow: visible !important;
+}
+
+.b5-capture-sheet pre {
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+.b5-capture-sheet table {
+  width: 100% !important;
+  table-layout: auto !important;
+}
+
+.b5-capture-sheet th,
+.b5-capture-sheet td {
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+
